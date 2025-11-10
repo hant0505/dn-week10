@@ -1,0 +1,62 @@
+version: '3.8'
+services:
+  # Config Servers
+  config1:
+    image: mongo:6.0
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27019", "--bind_ip_all"]
+    networks:
+      - mongo-net
+  config2:
+    image: mongo:6.0
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27020", "--bind_ip_all"]
+    networks:
+      - mongo-net
+  config3:
+    image: mongo:6.0
+    command: ["mongod", "--configsvr", "--replSet", "cfgRS", "--port", "27021", "--bind_ip_all"]
+    networks:
+      - mongo-net
+
+  # Shard 1 (replica set)
+  shard1_1:
+    image: mongo:6.0
+    command: ["mongod", "--shardsvr", "--replSet", "shard1RS", "--port", "27018", "--bind_ip_all"]
+    networks:
+      - mongo-net
+  shard1_2:
+    image: mongo:6.0
+    command: ["mongod", "--shardsvr", "--replSet", "shard1RS", "--port", "27018", "--bind_ip_all"]
+    networks:
+      - mongo-net
+
+  # Shard 2 (replica set)
+  shard2_1:
+    image: mongo:6.0
+    command: ["mongod", "--shardsvr", "--replSet", "shard2RS", "--port", "27018", "--bind_ip_all"]
+    networks:
+      - mongo-net
+  shard2_2:
+    image: mongo:6.0
+    command: ["mongod", "--shardsvr", "--replSet", "shard2RS", "--port", "27018", "--bind_ip_all"]
+    networks:
+      - mongo-net
+
+  # Mongos Router
+  mongos:
+    image: mongo:6.0
+    command: >
+      mongos --configdb cfgRS/config1:27019,config2:27020,config3:27021 --bind_ip_all --port 27017
+    ports:
+      - 27017:27017
+    depends_on:
+      - config1
+      - config2
+      - config3
+      - shard1_1
+      - shard2_1
+    networks:
+      - mongo-net
+
+networks:
+  mongo-net:
+    driver: bridge

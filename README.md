@@ -27,3 +27,27 @@ Mongo2 trở thành PRIMARY
 Test ghi & đọc sau failover
 ![alt text](<Screenshot 2025-11-10 110601.png>)
 --> cả record cũ Bob và record mới Alice, chứng tỏ replication vẫn hoạt động sau failover.
+
+## SHARD
+### Khởi tạo Config Server Replica Set
+![alt text](<Screenshot 2025-11-10 112557.png>)
+
+### Khởi tạo các Shard Replica Set
+![alt text](<Screenshot 2025-11-10 112742.png>)
+![alt text](<Screenshot 2025-11-10 113833.png>)
+
+### Thêm Shard vào Cluster thông qua Mongos
+![alt text](<Screenshot 2025-11-10 113949.png>)
+![alt text](<Screenshot 2025-11-10 114006.png>)
+
+### Bật Sharding cho Database & Collection
+![alt text](<Screenshot 2025-11-10 114140.png>)
+
+### Xem thử shard
+
+![alt text](<Screenshot 2025-11-10 114406.png>)
+![alt text](<Screenshot 2025-11-10 115321.png>)
+![alt text](<Screenshot 2025-11-10 114600.png>)
+![alt text](<Screenshot 2025-11-10 114522.png>)
+![alt text](<Screenshot 2025-11-10 115339.png>)
+![alt text](<Screenshot 2025-11-10 115545.png>)
